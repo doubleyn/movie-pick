@@ -28,6 +28,9 @@ export type Movie = {
   showStatus: ShowStatus;
   cast: CastMember[];
   reviews: Review[];
+  releaseYear: number;
+  runtime: number;
+  directors: string[];
 };
 
 // 출연진 정보

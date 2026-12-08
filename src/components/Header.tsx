@@ -1,3 +1,27 @@
-const Header = () => <></>;
+const Header = () => {
+  return (
+    <header className="flex justify-between bg-[#030718] px-4">
+      <a href="/">
+        <h1 className="inline-block font-bold text-amber-400 tracking-widest">
+          MOVIE PICK
+        </h1>
+      </a>
+
+      <section>
+        <ul className="flex gap-3 text-gray-300">
+          <a href="#info">
+            <li className="p-2">소개</li>
+          </a>
+          <a href="#cast">
+            <li className="p-2">출연진</li>
+          </a>
+          <a href="#review">
+            <li className="p-2">리뷰</li>
+          </a>
+        </ul>
+      </section>
+    </header>
+  );
+};
 
 export default Header;
