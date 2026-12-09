@@ -1,11 +1,16 @@
 import type { Movie } from "../types/movie";
+import { average } from "../utils/utils";
 
 type Props = {
   movie: Movie;
 };
 
 const MovieCard = ({ movie }: Props) => {
-  const movieGenreTop2 = movie.genre.slice(0, 3).join(", ");
+  const movieGenreTop3 = movie.genre.slice(0, 3).join(", ");
+  const avgRating =
+    movie.reviews.length === 0
+      ? "리뷰 없음"
+      : average(movie.reviews.map((r) => r.rating)).toFixed(2);
 
   return (
     <article className="flex flex-col flex-1 rounded-2xl overflow-hidden bg-[#222939]">
@@ -18,8 +23,15 @@ const MovieCard = ({ movie }: Props) => {
       <div className="p-3">
         <strong>{movie.name}</strong>
         <p className=" text-gray-400">
-          {movieGenreTop2} · {movie.runtime}분
+          {movieGenreTop3} · {movie.runtime}분
         </p>
+
+        <div className="flex justify-between items-end mt-1">
+          <span className="text-amber-300 text-lg font-medium">
+            ⭐ {avgRating}
+          </span>
+          <span className="text-2xl">🤍</span>
+        </div>
       </div>
     </article>
   );
