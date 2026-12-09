@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
-import type { Movie } from "./types/movie";
+import { GENRES, type Genre, type Movie } from "./types/movie";
 import type { LoadStatus } from "./types/common";
 import MovieCard from "./components/MovieCard";
+import Chip from "./components/Chip";
 
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [error, setError] = useState("");
+
+  const [keyword, setKeyword] = useState("");
+  const [genre, setGenre] = useState<Genre | "전체">("전체");
 
   async function load() {
     try {
@@ -29,10 +33,34 @@ function App() {
     load();
   }, []);
 
+  const visibleMovies = movies.filter(
+    (movie) =>
+      movie.name.toLowerCase().includes(keyword.trim().toLowerCase()) &&
+      (movie.genre.includes(genre) || genre === "전체"),
+  );
+
   return (
     <>
       <Header />
 
+      {/* 검색과 장르 필터 */}
+      <section className="flex flex-col my-5 gap-2">
+        <input
+          placeholder="🔍 영화 제목 검색"
+          className="bg-[#222939] p-4 rounded-2xl text-white w-full md:w-2/4"
+          onChange={(e) => setKeyword(e.target.value)}
+        />
+
+        <ul className="flex gap-2 text-gray-200">
+          {GENRES.map((name) => (
+            <Chip selected={name === genre} onClick={() => setGenre(name)}>
+              {name}
+            </Chip>
+          ))}
+        </ul>
+      </section>
+
+      {/* 영화 목록 */}
       <main className="text-white">
         {status === "loading" && <p>"불러오는 중..."</p>}
         {status === "error" && (
@@ -49,11 +77,15 @@ function App() {
         )}
 
         {status === "success" && (
-          <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
-            {movies.map((movie) => (
-              <MovieCard key={movie.id} movie={movie} />
-            ))}
-          </section>
+          <>
+            {visibleMovies.length === 0 && <p>검색 결과가 없습니다</p>}
+
+            <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              {visibleMovies.map((movie) => (
+                <MovieCard key={movie.id} movie={movie} />
+              ))}
+            </section>
+          </>
         )}
       </main>
 

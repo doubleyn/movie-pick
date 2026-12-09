@@ -30,7 +30,7 @@ const MovieCard = ({ movie }: Props) => {
           <span className="text-amber-300 text-lg font-medium">
             ⭐ {avgRating}
           </span>
-          <span className="text-2xl">🤍</span>
+          <span className="text-2xl cursor-pointer">🤍</span>
         </div>
       </div>
     </article>

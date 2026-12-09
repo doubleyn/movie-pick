@@ -1,12 +1,15 @@
 // 영화 장르
-export type Genre =
-  | "SF"
-  | "드라마"
-  | "공포"
-  | "액션"
-  | "로맨스"
-  | "모험"
-  | "스릴러";
+export const GENRES = [
+  "전체",
+  "SF",
+  "모험",
+  "액션",
+  "드라마",
+  "로맨스",
+  "공포",
+  "스릴러",
+] as const;
+export type Genre = (typeof GENRES)[number];
 
 // 영화 관람 등급
 export type AgeRating =
