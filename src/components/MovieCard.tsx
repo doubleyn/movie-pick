@@ -3,9 +3,10 @@ import { average } from "../utils/utils";
 
 type Props = {
   movie: Movie;
+  onClick?: () => void;
 };
 
-const MovieCard = ({ movie }: Props) => {
+const MovieCard = ({ movie, onClick }: Props) => {
   const movieGenreTop3 = movie.genre.slice(0, 3).join(", ");
   const avgRating =
     movie.reviews.length === 0
@@ -13,7 +14,10 @@ const MovieCard = ({ movie }: Props) => {
       : average(movie.reviews.map((r) => r.rating)).toFixed(2);
 
   return (
-    <article className="flex flex-col flex-1 rounded-2xl overflow-hidden bg-[#222939]">
+    <article
+      className="flex flex-col flex-1 rounded-2xl overflow-hidden bg-[#222939] hover:opacity-80 hover:translate-y-1 transition duration-200 cursor-pointer"
+      onClick={onClick}
+    >
       <img
         src={movie.posterImage}
         alt={`${movie.name} 포스터 이미지`}

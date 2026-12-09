@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
-import Footer from "./components/Footer";
-import Header from "./components/Header";
 import { GENRES, type Genre, type Movie } from "./types/movie";
 import type { LoadStatus } from "./types/common";
-import MovieCard from "./components/MovieCard";
+
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 import Chip from "./components/Chip";
+import MovieCard from "./components/MovieCard";
 
 function App() {
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+
   const [movies, setMovies] = useState<Movie[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [error, setError] = useState("");
@@ -41,7 +44,10 @@ function App() {
 
   return (
     <>
-      <Header />
+      <Header
+        selected={!!selectedId}
+        clearSelectedId={() => setSelectedId(null)}
+      />
 
       {/* 검색과 장르 필터 */}
       <section className="flex flex-col my-5 gap-2">
@@ -82,7 +88,11 @@ function App() {
 
             <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {visibleMovies.map((movie) => (
-                <MovieCard key={movie.id} movie={movie} />
+                <MovieCard
+                  key={movie.id}
+                  movie={movie}
+                  onClick={() => setSelectedId(movie.id)}
+                />
               ))}
             </section>
           </>
