@@ -1,6 +1,6 @@
 const Header = () => {
   return (
-    <header className="flex justify-between bg-[#030718] px-4">
+    <header className="flex justify-between items-center bg-[#030718] px-4 py-2">
       <a href="/">
         <h1 className="inline-block font-bold text-amber-400 tracking-widest">
           MOVIE PICK

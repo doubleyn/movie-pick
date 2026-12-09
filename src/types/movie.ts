@@ -31,6 +31,7 @@ export type Movie = {
   releaseYear: number;
   runtime: number;
   directors: string[];
+  posterImage: string;
 };
 
 // 출연진 정보
@@ -43,6 +44,14 @@ export type CastMember = {
 export type Review = {
   id: number;
   movieId: number;
+  nickname: string;
+  rating: number;
+  content: string;
+};
+
+// 리뷰 작성 폼
+export type ReviewInput = {
+  nickname: string;
   rating: number;
   content: string;
 };
