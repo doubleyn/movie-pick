@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { GENRES, type Genre, type Movie } from "./types/movie";
+import { type Genre, type Movie } from "./types/movie";
 import type { LoadStatus } from "./types/common";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import Chip from "./components/Chip";
-import MovieCard from "./components/MovieCard";
+import MovieList from "./components/MovieList";
+import MovieDetails from "./components/MovieDetails";
 
 function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -36,68 +36,24 @@ function App() {
     load();
   }, []);
 
-  const visibleMovies = movies.filter(
-    (movie) =>
-      movie.name.toLowerCase().includes(keyword.trim().toLowerCase()) &&
-      (movie.genre.includes(genre) || genre === "전체"),
-  );
-
   return (
     <>
-      <Header
-        selected={!!selectedId}
-        clearSelectedId={() => setSelectedId(null)}
-      />
+      <Header selected={!!selectedId} clearSelect={() => setSelectedId(null)} />
 
-      {/* 검색과 장르 필터 */}
-      <section className="flex flex-col my-5 gap-2">
-        <input
-          placeholder="🔍 영화 제목 검색"
-          className="bg-[#222939] p-4 rounded-2xl text-white w-full md:w-2/4"
-          onChange={(e) => setKeyword(e.target.value)}
+      {selectedId ? (
+        <MovieDetails movies={movies} />
+      ) : (
+        <MovieList
+          movies={movies}
+          status={status}
+          load={load}
+          selectMovie={(movieId) => setSelectedId(movieId)}
+          keyword={keyword}
+          onChangeKeyword={setKeyword}
+          genre={genre}
+          onChangeGenre={setGenre}
         />
-
-        <ul className="flex gap-2 text-gray-200">
-          {GENRES.map((name) => (
-            <Chip selected={name === genre} onClick={() => setGenre(name)}>
-              {name}
-            </Chip>
-          ))}
-        </ul>
-      </section>
-
-      {/* 영화 목록 */}
-      <main className="text-white">
-        {status === "loading" && <p>"불러오는 중..."</p>}
-        {status === "error" && (
-          <>
-            <p>"영화를 불러오지 못했습니다"</p>
-            <button
-              type="button"
-              onClick={load}
-              className="bg-amber-600 p-4 rounded-2xl font-semibold cursor-pointer hover:bg-amber-400"
-            >
-              다시 시도
-            </button>
-          </>
-        )}
-
-        {status === "success" && (
-          <>
-            {visibleMovies.length === 0 && <p>검색 결과가 없습니다</p>}
-
-            <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {visibleMovies.map((movie) => (
-                <MovieCard
-                  key={movie.id}
-                  movie={movie}
-                  onClick={() => setSelectedId(movie.id)}
-                />
-              ))}
-            </section>
-          </>
-        )}
-      </main>
+      )}
 
       <Footer />
     </>

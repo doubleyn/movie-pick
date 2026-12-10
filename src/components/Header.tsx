@@ -1,11 +1,11 @@
 type Props = {
   selected: boolean;
-  clearSelectedId?: () => void;
+  clearSelect?: () => void;
 };
 
-const Header = ({ selected, clearSelectedId }: Props) => {
+const Header = ({ selected, clearSelect }: Props) => {
   return (
-    <header className="flex justify-between items-center bg-[#030718] px-4 py-2">
+    <header className="h-14 flex justify-between items-center bg-[#030718] px-4 py-2">
       <a href="/">
         <h1 className="inline-block font-bold text-amber-400 tracking-widest">
           MOVIE PICK
@@ -18,8 +18,8 @@ const Header = ({ selected, clearSelectedId }: Props) => {
           {selected && (
             <>
               <li
-                className="px-3 py-1 bg-amber-500 rounded-full text-gray-800 font-medium"
-                onClick={clearSelectedId}
+                className="px-3 py-1 bg-amber-500 rounded-full text-gray-800 font-medium cursor-pointer"
+                onClick={clearSelect}
               >
                 목록
               </li>

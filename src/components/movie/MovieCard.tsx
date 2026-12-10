@@ -1,5 +1,5 @@
-import type { Movie } from "../types/movie";
-import { average } from "../utils/utils";
+import type { Movie } from "../../types/movie";
+import { average } from "../../utils/utils";
 
 type Props = {
   movie: Movie;
