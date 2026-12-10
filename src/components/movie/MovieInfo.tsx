@@ -2,13 +2,14 @@ import type { Movie } from "../../types/movie";
 
 type Props = {
   movie: Movie;
+  liked: boolean;
 };
 
-const MovieInfo = ({ movie }: Props) => {
+const MovieInfo = ({ movie, liked }: Props) => {
   return (
-    <section className="flex gap-x-8">
+    <section className="flex items-end gap-x-8">
       <img
-        src="https://i.namu.wiki/i/WbS7Zos7ADv8LBPnkGenSC5j9J5mvDA0pw457M40FCpVHe7W-bSyTKczfpvHGnh8KhzxT_2z6hS5bIV8IcoWw6x7RiY1xMKR4WQIt-kQO76RYufK_Q6JFfiJKFJtdyDx_Tn3blDbrEyY1AQDqDIfFQ.webp"
+        src={movie.posterImage}
         className=" w-60 rounded-xl"
         alt={movie.name}
       />
@@ -27,18 +28,23 @@ const MovieInfo = ({ movie }: Props) => {
           {movie.name}
         </h2>
 
-        <p>
-          {movie.releaseYear} · {movie.genre[0]} · {movie.runtime}분
-        </p>
+        <div className="text-gray-300">
+          <p>
+            {movie.releaseYear} · {movie.genre[0]} · {movie.runtime}분
+          </p>
 
-        <p className="space-x-2">
-          감독{" "}
-          {movie.directors.map((director) => (
-            <span>{director}</span>
-          ))}
-        </p>
+          <p className="space-x-2">
+            감독{" "}
+            {movie.directors.map((director) => (
+              <span>{director}</span>
+            ))}
+          </p>
+        </div>
 
-        <p className="text-lg">⭐ 4.7</p>
+        <p className="text-sm text-gray-400">
+          <span className="text-amber-400 text-2xl font-bold">⭐ 4.7</span> / 5
+          (리뷰 {movie.reviews.length}개)
+        </p>
       </div>
     </section>
   );

@@ -8,7 +8,8 @@ type Props = {
   status: LoadStatus;
   keyword: string;
   genre: Genre;
-  load: () => void;
+
+  reload: () => void;
   selectMovie: (movieId: number) => void;
   onChangeKeyword: (keyword: string) => void;
   onChangeGenre: (genre: Genre | "전체") => void;
@@ -17,8 +18,9 @@ type Props = {
 const MovieList = ({
   movies,
   status,
-  load,
+  reload,
   selectMovie,
+
   keyword,
   onChangeKeyword,
   genre,
@@ -62,7 +64,7 @@ const MovieList = ({
             <p>"영화를 불러오지 못했습니다"</p>
             <button
               type="button"
-              onClick={load}
+              onClick={reload}
               className="bg-amber-600 p-4 rounded-2xl font-semibold cursor-pointer hover:bg-amber-400"
             >
               다시 시도

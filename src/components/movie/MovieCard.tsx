@@ -1,5 +1,6 @@
 import type { Movie } from "../../types/movie";
 import { average } from "../../utils/utils";
+import { useToggle } from "../../hooks/useToggle";
 
 type Props = {
   movie: Movie;
@@ -7,6 +8,8 @@ type Props = {
 };
 
 const MovieCard = ({ movie, onClick }: Props) => {
+  const { on: liked, toggle: toggleLiked } = useToggle();
+
   const movieGenreTop3 = movie.genre.slice(0, 3).join(", ");
   const avgRating =
     movie.reviews.length === 0
@@ -15,7 +18,7 @@ const MovieCard = ({ movie, onClick }: Props) => {
 
   return (
     <article
-      className="flex flex-col flex-1 rounded-2xl overflow-hidden bg-[#222939] hover:opacity-80 hover:translate-y-1 transition duration-200 cursor-pointer"
+      className="flex flex-col flex-1 rounded-2xl overflow-hidden bg-[#222939] text-white hover:opacity-80 hover:translate-y-1 transition duration-200 cursor-pointer"
       onClick={onClick}
     >
       <img
@@ -34,7 +37,16 @@ const MovieCard = ({ movie, onClick }: Props) => {
           <span className="text-amber-300 text-lg font-medium">
             ⭐ {avgRating}
           </span>
-          <span className="text-2xl cursor-pointer">🤍</span>
+          <button
+            type="button"
+            className="text-2xl cursor-pointer"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleLiked();
+            }}
+          >
+            {liked ? "❤️" : "🤍"}
+          </button>
         </div>
       </div>
     </article>

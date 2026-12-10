@@ -6,9 +6,11 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import MovieList from "./components/MovieList";
 import MovieDetails from "./components/MovieDetails";
+import { LIKED_MOVIE_IDS_KEY } from "./constants/localStorage";
 
 function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [likedMovieIds, setLikedMovieIds] = useState<number[]>([]);
 
   const [movies, setMovies] = useState<Movie[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");
@@ -17,7 +19,7 @@ function App() {
   const [keyword, setKeyword] = useState("");
   const [genre, setGenre] = useState<Genre | "전체">("전체");
 
-  async function load() {
+  const loadMovies = async () => {
     try {
       const res = await fetch("/api/movies.json", { cache: "no-store" });
       if (!res.ok) throw new Error(`영화 요청 실패 (${res.status})`);
@@ -30,10 +32,16 @@ function App() {
       console.log(e);
       setStatus("error");
     }
-  }
+  };
+
+  const loadLikedMovieIds = async () => {
+    const likedMovieIds = localStorage.getItem(LIKED_MOVIE_IDS_KEY);
+    setLikedMovieIds(likedMovieIds ? JSON.parse(likedMovieIds) : []);
+  };
 
   useEffect(() => {
-    load();
+    loadMovies();
+    loadLikedMovieIds();
   }, []);
 
   return (
@@ -41,12 +49,17 @@ function App() {
       <Header selected={!!selectedId} clearSelect={() => setSelectedId(null)} />
 
       {selectedId ? (
-        <MovieDetails movies={movies} />
+        <MovieDetails
+          movies={movies}
+          selectedId={selectedId}
+          likedMovieIds={likedMovieIds}
+          selectMovie={(movieId) => setSelectedId(movieId)}
+        />
       ) : (
         <MovieList
           movies={movies}
           status={status}
-          load={load}
+          reload={loadMovies}
           selectMovie={(movieId) => setSelectedId(movieId)}
           keyword={keyword}
           onChangeKeyword={setKeyword}
