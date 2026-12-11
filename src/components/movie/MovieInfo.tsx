@@ -10,7 +10,7 @@ const MovieInfo = ({ movie, liked }: Props) => {
     <section className="flex items-end gap-x-8">
       <img
         src={movie.posterImage}
-        className=" w-60 rounded-xl"
+        className=" w-60 rounded-xl aspect-9/13 object-cover"
         alt={movie.name}
       />
 

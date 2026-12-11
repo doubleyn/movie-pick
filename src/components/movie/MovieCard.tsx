@@ -33,7 +33,7 @@ const MovieCard = ({ movie, onClick }: Props) => {
           {movieGenreTop3} · {movie.runtime}분
         </p>
 
-        <div className="flex justify-between items-end mt-1">
+        <div className="flex justify-between items-center mt-1">
           <span className="text-amber-300 text-lg font-medium">
             ⭐ {avgRating}
           </span>
@@ -45,7 +45,9 @@ const MovieCard = ({ movie, onClick }: Props) => {
               toggleLiked();
             }}
           >
-            {liked ? "❤️" : "🤍"}
+            <span className="inline-block active:scale-90 transition duration-150">
+              {liked ? "❤️" : "🤍"}
+            </span>
           </button>
         </div>
       </div>

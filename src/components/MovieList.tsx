@@ -38,7 +38,7 @@ const MovieList = ({
       <section className="flex flex-col my-5 gap-2">
         <input
           placeholder="🔍 영화 제목 검색"
-          className="bg-[#222939] p-4 rounded-2xl text-white w-full md:w-2/4"
+          className="bg-[#222939] p-4 rounded-2xl text-white w-full md:w-2/4 transition duration-250 focus:brightness-150"
           value={keyword}
           onChange={(e) => onChangeKeyword(e.target.value)}
         />
