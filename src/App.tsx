@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { type Genre, type Movie } from "./types/movie";
 import type { LoadStatus } from "./types/common";
 
@@ -6,11 +6,10 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import MovieList from "./components/MovieList";
 import MovieDetails from "./components/MovieDetails";
-import { LIKED_MOVIE_IDS_KEY } from "./constants/localStorage";
+import { FAVORITE_IDS_KEY } from "./constants/localStorage";
 
 function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [likedMovieIds, setLikedMovieIds] = useState<number[]>([]);
 
   const [movies, setMovies] = useState<Movie[]>([]);
   const [status, setStatus] = useState<LoadStatus>("loading");
@@ -34,15 +33,36 @@ function App() {
     }
   };
 
-  const loadLikedMovieIds = async () => {
-    const likedMovieIds = localStorage.getItem(LIKED_MOVIE_IDS_KEY);
-    setLikedMovieIds(likedMovieIds ? JSON.parse(likedMovieIds) : []);
+  const loadfavoriteIds = () => {
+    const favoriteIds = localStorage.getItem(FAVORITE_IDS_KEY);
+    return favoriteIds ? JSON.parse(favoriteIds) : [];
   };
+
+  const [favoriteIds, setFavoriteIds] = useState<number[]>(loadfavoriteIds);
+  // const { on: favorite, toggle: toggleFavorite } = useToggle();
 
   useEffect(() => {
     loadMovies();
-    loadLikedMovieIds();
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(FAVORITE_IDS_KEY, JSON.stringify(favoriteIds));
+    } catch (e) {
+      console.warn(e);
+    }
+  }, [favoriteIds]);
+
+  const toggleFavorite = useCallback(
+    (targetMovieId: number) => {
+      if (favoriteIds.includes(targetMovieId)) {
+        setFavoriteIds((prev) => prev.filter((id) => id !== targetMovieId));
+      } else {
+        setFavoriteIds((prev) => [...prev, targetMovieId]);
+      }
+    },
+    [favoriteIds],
+  );
 
   return (
     <>
@@ -52,8 +72,9 @@ function App() {
         <MovieDetails
           movies={movies}
           selectedId={selectedId}
-          likedMovieIds={likedMovieIds}
           selectMovie={(movieId) => setSelectedId(movieId)}
+          favoriteIds={favoriteIds}
+          toggleFavorite={toggleFavorite}
         />
       ) : (
         <MovieList
@@ -61,6 +82,8 @@ function App() {
           status={status}
           reload={loadMovies}
           selectMovie={(movieId) => setSelectedId(movieId)}
+          favoriteIds={favoriteIds}
+          toggleFavorite={toggleFavorite}
           keyword={keyword}
           onChangeKeyword={setKeyword}
           genre={genre}

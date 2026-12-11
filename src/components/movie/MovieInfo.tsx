@@ -1,11 +1,13 @@
 import type { Movie } from "../../types/movie";
+import FavoriteHeart from "../FavoriteHeart";
 
 type Props = {
   movie: Movie;
-  liked: boolean;
+  favorite: boolean;
+  toggleFavorite: (movieId: number) => void;
 };
 
-const MovieInfo = ({ movie, liked }: Props) => {
+const MovieInfo = ({ movie, favorite, toggleFavorite }: Props) => {
   return (
     <section className="flex items-end gap-x-8">
       <img
@@ -24,9 +26,18 @@ const MovieInfo = ({ movie, liked }: Props) => {
           </div>
         </div>
 
-        <h2 className="text-3xl text-white font-semibold tracking-tighter">
-          {movie.name}
-        </h2>
+        <div className="flex items-center gap-1">
+          <h2 className="text-3xl text-white font-semibold tracking-tighter">
+            {movie.name}
+          </h2>
+
+          <FavoriteHeart
+            size="lg"
+            id={movie.id}
+            favorite={favorite}
+            toggleFavorite={() => toggleFavorite(movie.id)}
+          />
+        </div>
 
         <div className="text-gray-300">
           <p>

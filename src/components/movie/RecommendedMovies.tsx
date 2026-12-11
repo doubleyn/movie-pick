@@ -3,11 +3,18 @@ import MovieCard from "./MovieCard";
 
 type Props = {
   movies: Movie[];
-  likedMovieIds: number[];
   selectMovie: (movieId: number) => void;
+
+  favoriteIds: number[];
+  toggleFavorite: (targetId: number) => void;
 };
 
-const RecommendedMovies = ({ movies, likedMovieIds, selectMovie }: Props) => (
+const RecommendedMovies = ({
+  movies,
+  selectMovie,
+  favoriteIds,
+  toggleFavorite,
+}: Props) => (
   <section className="mt-4">
     <h3 className="text-white text-2xl font-medium tracking-tight my-3">
       추천 영화
@@ -18,6 +25,8 @@ const RecommendedMovies = ({ movies, likedMovieIds, selectMovie }: Props) => (
         <MovieCard
           key={movie.id}
           movie={movie}
+          favorite={favoriteIds.includes(movie.id)}
+          toggleFavorite={toggleFavorite}
           onClick={() => selectMovie(movie.id)}
         />
       ))}

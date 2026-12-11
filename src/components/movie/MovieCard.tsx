@@ -1,15 +1,15 @@
 import type { Movie } from "../../types/movie";
 import { average } from "../../utils/utils";
-import { useToggle } from "../../hooks/useToggle";
+import FavoriteHeart from "../FavoriteHeart";
 
 type Props = {
   movie: Movie;
+  favorite: boolean;
+  toggleFavorite: (targetId: number) => void;
   onClick?: () => void;
 };
 
-const MovieCard = ({ movie, onClick }: Props) => {
-  const { on: liked, toggle: toggleLiked } = useToggle();
-
+const MovieCard = ({ movie, favorite, toggleFavorite, onClick }: Props) => {
   const movieGenreTop3 = movie.genre.slice(0, 3).join(", ");
   const avgRating =
     movie.reviews.length === 0
@@ -33,22 +33,16 @@ const MovieCard = ({ movie, onClick }: Props) => {
           {movieGenreTop3} · {movie.runtime}분
         </p>
 
-        <div className="flex justify-between items-center mt-1">
+        <div className="flex justify-between items-center">
           <span className="text-amber-300 text-lg font-medium">
             ⭐ {avgRating}
           </span>
-          <button
-            type="button"
-            className="text-2xl cursor-pointer"
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleLiked();
-            }}
-          >
-            <span className="inline-block active:scale-90 transition duration-150">
-              {liked ? "❤️" : "🤍"}
-            </span>
-          </button>
+
+          <FavoriteHeart
+            id={movie.id}
+            favorite={favorite}
+            toggleFavorite={toggleFavorite}
+          />
         </div>
       </div>
     </article>

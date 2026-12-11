@@ -8,15 +8,19 @@ import type { Movie } from "../types/movie";
 type Props = {
   movies: Movie[];
   selectedId: number;
-  likedMovieIds: number[];
   selectMovie: (movieId: number) => void;
+
+  favoriteIds: number[];
+  toggleFavorite: (movieId: number) => void;
 };
 
 const MovieDetails = ({
   movies,
   selectedId,
-  likedMovieIds,
   selectMovie,
+
+  favoriteIds,
+  toggleFavorite,
 }: Props) => {
   const mainMovie = movies.find((movie) => movie.id === selectedId);
   const restMovies = movies.filter((movie) => movie.id !== selectedId);
@@ -27,15 +31,17 @@ const MovieDetails = ({
     <main className="p-4">
       <MovieInfo
         movie={mainMovie}
-        liked={likedMovieIds.includes(mainMovie.id)}
+        favorite={favoriteIds.includes(mainMovie.id)}
+        toggleFavorite={toggleFavorite}
       />
       <Synopsis />
       <CastList />
       <ReviewList />
       <RecommendedMovies
         movies={restMovies}
-        likedMovieIds={likedMovieIds}
         selectMovie={selectMovie}
+        favoriteIds={favoriteIds}
+        toggleFavorite={toggleFavorite}
       />
     </main>
   );

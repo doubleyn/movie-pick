@@ -9,6 +9,9 @@ type Props = {
   keyword: string;
   genre: Genre;
 
+  favoriteIds: number[];
+  toggleFavorite: (targetId: number) => void;
+
   reload: () => void;
   selectMovie: (movieId: number) => void;
   onChangeKeyword: (keyword: string) => void;
@@ -20,6 +23,9 @@ const MovieList = ({
   status,
   reload,
   selectMovie,
+
+  favoriteIds,
+  toggleFavorite,
 
   keyword,
   onChangeKeyword,
@@ -81,6 +87,8 @@ const MovieList = ({
                 <MovieCard
                   key={movie.id}
                   movie={movie}
+                  favorite={favoriteIds.includes(movie.id)}
+                  toggleFavorite={() => toggleFavorite(movie.id)}
                   onClick={() => selectMovie(movie.id)}
                 />
               ))}

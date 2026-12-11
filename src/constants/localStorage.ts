@@ -1,1 +1,1 @@
-export const LIKED_MOVIE_IDS_KEY = "likedMovieIds";
+export const FAVORITE_IDS_KEY = "movie-pick-favorites";
