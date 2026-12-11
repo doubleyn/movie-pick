@@ -67,6 +67,7 @@ function App() {
   return (
     <>
       <Header selected={!!selectedId} clearSelect={() => setSelectedId(null)} />
+      {status === "error" && <p role="alert" className="text-red-400">{error}</p>}
 
       {selectedId ? (
         <MovieDetails

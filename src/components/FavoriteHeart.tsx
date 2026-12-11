@@ -22,7 +22,7 @@ const FavoriteHeart = ({
         toggleFavorite(id);
       }}
     >
-      <span className="py-2 px-1 inline-block active:scale-90 transition duration-150">
+      <span className="py-2 px-1 inline-block hover:scale-110 active:scale-90 transition duration-150">
         {favorite ? "❤️" : "🤍"}
       </span>
     </button>

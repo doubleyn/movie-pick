@@ -1,4 +1,5 @@
 import type { Movie } from "../../types/movie";
+import { average } from "../../utils/utils";
 import FavoriteHeart from "../FavoriteHeart";
 
 type Props = {
@@ -8,6 +9,10 @@ type Props = {
 };
 
 const MovieInfo = ({ movie, favorite, toggleFavorite }: Props) => {
+  const avgRating = average(
+    movie.reviews.map((review) => review.rating),
+  ).toFixed(2);
+
   return (
     <section className="flex items-end gap-x-8">
       <img
@@ -47,14 +52,16 @@ const MovieInfo = ({ movie, favorite, toggleFavorite }: Props) => {
           <p className="space-x-2">
             감독{" "}
             {movie.directors.map((director) => (
-              <span>{director}</span>
+              <span key={director}>{director}</span>
             ))}
           </p>
         </div>
 
         <p className="text-sm text-gray-400">
-          <span className="text-amber-400 text-2xl font-bold">⭐ 4.7</span> / 5
-          (리뷰 {movie.reviews.length}개)
+          <span className="text-amber-400 text-2xl font-bold">
+            ⭐ {avgRating}
+          </span>{" "}
+          / 5 (리뷰 {movie.reviews.length}개)
         </p>
       </div>
     </section>

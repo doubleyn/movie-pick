@@ -28,15 +28,24 @@ const MovieDetails = ({
   if (!mainMovie) return <p>해당 영화 정보가 없어요</p>;
 
   return (
-    <main className="p-4">
+    <main className="p-4 flex flex-col gap-8">
+      {/* 영화 정보 */}
       <MovieInfo
         movie={mainMovie}
         favorite={favoriteIds.includes(mainMovie.id)}
         toggleFavorite={toggleFavorite}
       />
+
+      {/* TODO: 줄거리 */}
       <Synopsis />
+
+      {/* TODO: 출연진 */}
       <CastList />
-      <ReviewList />
+
+      {/* 관객 리뷰 & 리뷰 등록 */}
+      <ReviewList key={mainMovie.id} movieId={mainMovie.id} />
+
+      {/* 추천 영화 */}
       <RecommendedMovies
         movies={restMovies}
         selectMovie={selectMovie}

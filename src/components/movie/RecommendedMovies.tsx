@@ -15,7 +15,7 @@ const RecommendedMovies = ({
   favoriteIds,
   toggleFavorite,
 }: Props) => (
-  <section className="mt-4">
+  <section>
     <h3 className="text-white text-2xl font-medium tracking-tight my-3">
       추천 영화
     </h3>
