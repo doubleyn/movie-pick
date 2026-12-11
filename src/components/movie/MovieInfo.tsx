@@ -14,14 +14,14 @@ const MovieInfo = ({ movie, favorite, toggleFavorite }: Props) => {
   ).toFixed(2);
 
   return (
-    <section className="flex items-end gap-x-8">
+    <section className="flex flex-col sm:flex-row items-start sm:items-end gap-x-8 gap-y-4">
       <img
         src={movie.posterImage}
-        className=" w-60 rounded-xl aspect-9/13 object-cover"
+        className="sm:w-60 rounded-xl aspect-9/13 object-cover"
         alt={movie.name}
       />
 
-      <div className="flex flex-col gap-4 text-gray-300 tracking-tight">
+      <div className="flex flex-col items-start sm:justify-start gap-4 text-gray-300 tracking-tight">
         <div className="flex gap-1 font-medium">
           <div className="px-2 py-1 bg-blue-500 rounded-full text-sm">
             {movie.ageRating}
